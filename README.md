@@ -40,7 +40,7 @@ composer require hanzalah45/laravel-stripe-event-guard:^1.0
 php artisan migrate
 ```
 
-Laravel 11, 12 and 13. PHP 8.2 or newer.
+Laravel 12 and 13. PHP 8.2 or newer.
 
 Add the secrets to `.env`:
 

@@ -4,6 +4,7 @@ namespace Hanzalah\StripeEventGuard\Tests;
 
 use Hanzalah\StripeEventGuard\Tests\Fixtures\RecordingHandler;
 use Illuminate\Http\Client\Request;
+use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Http;
 
 class CommandsTest extends TestCase
@@ -20,7 +21,7 @@ class CommandsTest extends TestCase
     public function test_replays_only_missed_events_oldest_first(): void
     {
         $handled = $this->event(['id' => 'evt_handled', 'created' => time() - 300]);
-        $this->deliver($handled);
+        $this->deliver($handled)->assertOk();
         RecordingHandler::$calls = [];
 
         // Stripe lists newest first, across two pages.
@@ -33,10 +34,12 @@ class CommandsTest extends TestCase
             ->push($this->page([$handled, $e1], false)),
         ]);
 
-        $this->artisan('stripe-guard:replay', ['--since' => '2h'])
-            ->expectsOutputToContain('Found 4 events, 1 already handled, 3 missed.')
-            ->expectsOutputToContain('Done. 3 replayed, 0 failed.')
-            ->assertSuccessful();
+        $code = Artisan::call('stripe-guard:replay', ['--since' => '2h']);
+        $output = Artisan::output();
+
+        $this->assertSame(0, $code, $output);
+        $this->assertStringContainsString('Found 4 events, 1 already handled, 3 missed.', $output);
+        $this->assertStringContainsString('Done. 3 replayed, 0 failed.', $output);
 
         $this->assertSame(['evt_1', 'evt_2', 'evt_3'], RecordingHandler::$calls);
         $this->assertSame('replay', $this->row('evt_2')->source);
