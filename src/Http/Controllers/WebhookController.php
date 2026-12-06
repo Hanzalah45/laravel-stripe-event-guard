@@ -28,6 +28,6 @@ class WebhookController
             }
         }
 
-        return response()->json(['status' => 'processed', 'handlers' => $ran]);
+        return new JsonResponse(['status' => 'processed', 'handlers' => $ran]);
     }
 }

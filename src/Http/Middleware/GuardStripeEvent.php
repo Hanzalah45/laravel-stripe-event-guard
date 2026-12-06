@@ -6,6 +6,7 @@ use Closure;
 use Hanzalah\StripeEventGuard\Ledger;
 use Hanzalah\StripeEventGuard\Result;
 use Hanzalah\StripeEventGuard\Signature;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use RuntimeException;
 use Symfony\Component\HttpFoundation\Response;
@@ -31,13 +32,13 @@ class GuardStripeEvent
         $payload = $request->getContent();
 
         if (! Signature::verify($payload, $request->header('Stripe-Signature'), $secrets, (int) config('stripe-event-guard.tolerance', 300))) {
-            return response()->json(['message' => 'Invalid Stripe signature.'], 400);
+            return new JsonResponse(['message' => 'Invalid Stripe signature.'], 400);
         }
 
         $event = json_decode($payload, true);
 
         if (! is_array($event) || empty($event['id']) || empty($event['type'])) {
-            return response()->json(['message' => 'Not a Stripe event.'], 400);
+            return new JsonResponse(['message' => 'Not a Stripe event.'], 400);
         }
 
         $source = $request->headers->has(self::REPLAY_HEADER) ? 'replay' : 'webhook';
@@ -50,9 +51,9 @@ class GuardStripeEvent
         );
 
         return match ($result->status) {
-            Result::DUPLICATE => response()->json(['status' => 'duplicate']),
-            Result::STALE => response()->json(['status' => 'stale']),
-            Result::IN_PROGRESS => response()->json(['status' => 'in_progress'], 409),
+            Result::DUPLICATE => new JsonResponse(['status' => 'duplicate']),
+            Result::STALE => new JsonResponse(['status' => 'stale']),
+            Result::IN_PROGRESS => new JsonResponse(['status' => 'in_progress'], 409),
             default => $result->value,
         };
     }
