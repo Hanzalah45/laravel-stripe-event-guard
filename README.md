@@ -32,11 +32,8 @@ It does not replace either of them. It works with both.
 
 ## Install
 
-The package is not on Packagist yet. Until it is, add the GitHub repository first:
-
 ```bash
-composer config repositories.stripe-event-guard vcs https://github.com/Hanzalah45/laravel-stripe-event-guard
-composer require hanzalah45/laravel-stripe-event-guard:^1.0
+composer require hanzalah45/laravel-stripe-event-guard
 php artisan migrate
 ```
 
