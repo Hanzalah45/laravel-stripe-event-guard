@@ -194,7 +194,7 @@ I am Hanzalah Seikhai, a Stripe certified Professional Payments Developer. I fix
 
 - Free tool: [Stripe webhook signature checker](https://hanzalah-seikhai.vercel.app/tools/stripe-webhook-signature-checker/), which also checks Paddle, Razorpay, Shopify, Square and Paystack
 - Handlers for other stacks: [stripe-webhook-examples](https://github.com/Hanzalah45/stripe-webhook-examples)
-- Hire me: [hanzalah-seikhai.vercel.app](https://hanzalah-seikhai.vercel.app) or [Upwork](https://www.upwork.com/freelancers/~01b3e216db1f39f00b)
+- Hire me: [Hire a Stripe developer](https://hanzalah-seikhai.vercel.app/stripe-developer/) or [Upwork](https://www.upwork.com/freelancers/~01b3e216db1f39f00b), portfolio [hanzalah-seikhai.vercel.app](https://hanzalah-seikhai.vercel.app)
 
 Found a bug or have an idea? Open an issue.
 
